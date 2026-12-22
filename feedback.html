@@ -571,16 +571,4 @@ form.addEventListener("submit", async (e) => {
         form.reset();
         selectedRating = 0;
         stars.forEach(star => star.classList.remove("active"));
-        ratingText.textContent = "Select your rating";
-        successBox.scrollIntoView({ behavior: "smooth", block: "center" });
-    } catch (err) {
-        errorBox.textContent = "Submission failed: " + (err.code || "") + " " + err.message;
-        errorBox.style.display = "block";
-    } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "SUBMIT FEEDBACK →";
-    }
-});
-</script>
-</body>
-</html>
+        ratingText
