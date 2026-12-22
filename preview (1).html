@@ -1,0 +1,824 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+
+<title>Student Feedback | Learnify Classes</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --black: #111111;
+    --dark: #202020;
+    --white: #ffffff;
+    --background: #f5f5f5;
+    --text: #171717;
+    --muted: #777777;
+    --border: #e8e8e8;
+    --gold: #f5ad24;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.page {
+    min-height: 100vh;
+    padding: 45px 16px;
+    background:
+    radial-gradient(circle at 10% 10%, #eeeeee 0, transparent 30%),
+    radial-gradient(circle at 90% 90%, #e9e9e9 0, transparent 30%),
+    #f7f7f7;
+}
+
+.container {
+    max-width: 680px;
+    margin: auto;
+    background: white;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 20px 65px rgba(0,0,0,.08);
+    border: 1px solid #eeeeee;
+}
+
+/* HEADER */
+
+.header {
+    background: linear-gradient(130deg, #080808, #202020 65%, #303030);
+    padding: 38px 35px 35px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    right: -90px;
+    top: -120px;
+}
+
+.header::after {
+    content: "";
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    right: -45px;
+    bottom: -100px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    position: relative;
+    z-index: 1;
+}
+
+.brand-logo {
+    height: 48px;
+    width: 48px;
+    border-radius: 13px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.25);
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    font-weight: 800;
+    font-family: 'Poppins', sans-serif;
+}
+
+.brand-name {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: .4px;
+}
+
+.brand-sub {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #cccccc;
+    margin-top: 3px;
+}
+
+.header-content {
+    position: relative;
+    z-index: 1;
+    margin-top: 35px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 7px 12px;
+    background: rgba(255,255,255,.10);
+    border: 1px solid rgba(255,255,255,.20);
+    border-radius: 30px;
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    font-weight: 700;
+    color: #eeeeee;
+    margin-bottom: 14px;
+}
+
+.header h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 32px;
+    line-height: 1.25;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.header p {
+    color: #cccccc;
+    font-size: 13px;
+    line-height: 1.7;
+    max-width: 440px;
+}
+
+/* FORM */
+
+.form-content {
+    padding: 34px 38px 30px;
+}
+
+.section-heading {
+    font-family: 'Poppins', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 27px;
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #222222;
+    line-height: 1.6;
+}
+
+.number {
+    display: inline-grid;
+    place-items: center;
+    width: 23px;
+    height: 23px;
+    border-radius: 7px;
+    background: #eeeeee;
+    color: #111111;
+    font-size: 11px;
+    margin-right: 7px;
+}
+
+input, select, textarea {
+    width: 100%;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 14px 15px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: #171717;
+    background: #fafafa;
+    outline: none;
+    transition: .25s;
+}
+
+input::placeholder, textarea::placeholder {
+    color: #a2a2a2;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #555555;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(0,0,0,.05);
+}
+
+select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23777777' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    padding-right: 40px;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.divider {
+    height: 1px;
+    background: #eaeaea;
+    margin: 29px 0;
+}
+
+/* STAR RATING */
+
+.rating-card {
+    background: linear-gradient(135deg, #fafafa, #f0f0f0);
+    border: 1px solid #e5e5e5;
+    border-radius: 15px;
+    padding: 22px 20px;
+    text-align: center;
+}
+
+.rating-title {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.rating-sub {
+    font-size: 12px;
+    color: #777777;
+    margin-top: 7px;
+}
+
+.stars {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0 12px;
+}
+
+.stars button {
+    border: none;
+    background: transparent;
+    font-size: 38px;
+    color: #cccccc;
+    cursor: pointer;
+    transition: .2s;
+    padding: 0;
+    width: auto;
+    line-height: 1;
+}
+
+.stars button:hover {
+    transform: scale(1.15);
+}
+
+.stars button.active {
+    color: var(--gold);
+}
+
+.rating-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #555555;
+}
+
+/* SUBMIT */
+
+.submit-btn {
+    width: 100%;
+    border: none;
+    padding: 16px;
+    border-radius: 10px;
+    color: white;
+    background: linear-gradient(110deg, #080808, #303030);
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    margin-top: 25px;
+    box-shadow: 0 8px 20px rgba(0,0,0,.15);
+    transition: .25s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    background: #333333;
+    box-shadow: 0 12px 25px rgba(0,0,0,.20);
+}
+
+.submit-btn:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+/* SUCCESS */
+
+.success {
+    display: none;
+    margin-top: 18px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #eeeeee;
+    color: #222222;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #fafafa;
+    border-top: 1px solid #eaeaea;
+    padding: 23px;
+    text-align: center;
+}
+
+.footer strong {
+    font-family: 'Poppins', sans-serif;
+    color: #111111;
+    font-size: 13px;
+}
+
+.footer p {
+    font-size: 11px;
+    color: #888888;
+    margin-top: 7px;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+
+    .page {
+        padding: 12px 8px;
+    }
+
+    .container {
+        border-radius: 16px;
+    }
+
+    .header {
+        padding: 28px 23px;
+    }
+
+    .header h1 {
+        font-size: 27px;
+    }
+
+    .form-content {
+        padding: 26px 20px;
+    }
+
+    .stars {
+        gap: 10px;
+    }
+
+    .stars button {
+        font-size: 34px;
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="brand">
+
+            <div class="brand-logo">L</div>
+
+            <div>
+                <div class="brand-name">LEARNIFY CLASSES</div>
+                <div class="brand-sub">LEARN • GROW • SUCCEED</div>
+            </div>
+
+        </div>
+
+        <div class="header-content">
+
+            <div class="tag">WE VALUE YOUR OPINION</div>
+
+            <h1>Student<br>Feedback Form</h1>
+
+            <p>
+                Your experience matters to us.
+                Share your valuable feedback and help us
+                make Learnify Classes better for every student.
+            </p>
+
+        </div>
+
+    </header>
+
+
+    <!-- FORM -->
+
+    <main class="form-content">
+
+        <div class="section-heading">
+            Student Information
+        </div>
+
+        <p class="section-description">
+            Please provide your academic details below.
+        </p>
+
+        <form id="feedbackForm">
+
+            <!-- NAME -->
+
+            <div class="form-group">
+
+                <label>
+                    <span class="number">01</span>
+                    Your Name
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your full name"
+                    maxlength="100"
+                    required
+                >
+
+            </div>
+
+
+            <!-- COLLEGE -->
+
+            <div class="form-group">
+
+                <label>
+                    <span class="number">02</span>
+                    College / Campus
+                </label>
+
+                <select id="college" required>
+
+                    <option value="">Select your college</option>
+                    <option>Main Campus</option>
+                    <option>CMP</option>
+                    <option>ADC</option>
+                    <option>ISDC</option>
+                    <option>AKDC</option>
+                    <option>HGDC</option>
+                    <option>SSKDC</option>
+                    <option>SPM</option>
+                    <option>Other</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- COURSE -->
+
+            <div class="form-group">
+
+                <label>
+                    <span class="number">03</span>
+                    Course
+                </label>
+
+                <select id="course" required>
+
+                    <option value="">Select your course</option>
+                    <option>BA</option>
+                    <option>BSc</option>
+                    <option>BCom</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- SEMESTER -->
+
+            <div class="form-group">
+
+                <label>
+                    <span class="number">04</span>
+                    Semester
+                </label>
+
+                <select id="semester" required>
+
+                    <option value="">Select semester</option>
+                    <option>1st Semester</option>
+                    <option>2nd Semester</option>
+                    <option>3rd Semester</option>
+                    <option>4th Semester</option>
+                    <option>5th Semester</option>
+                    <option>6th Semester</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="divider"></div>
+
+
+            <div class="section-heading">
+                Your Experience
+            </div>
+
+            <p class="section-description">
+                Tell us how Learnify Classes has supported
+                your learning journey.
+            </p>
+
+
+            <!-- BENEFIT -->
+
+            <div class="form-group">
+
+                <label>
+                    <span class="number">05</span>
+                    आपको Learnify Classes App से कितना फायदा मिला?
+                </label>
+
+                <select id="benefit" required>
+
+                    <option value="">Select your answer</option>
+                    <option>बहुत ज्यादा</option>
+                    <option>काफी फायदा मिला</option>
+                    <option>थोड़ा फायदा मिला</option>
+                    <option>अभी तक कोई खास फायदा नहीं मिला</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- EXPERIENCE -->
+
+            <div class="form-group">
+
+                <label>
+                    <span class="number">06</span>
+                    आपका Learnify Classes App का अनुभव कैसा रहा?
+                </label>
+
+                <textarea
+                    id="experience"
+                    placeholder="Share your experience with us..."
+                    maxlength="1000"
+                ></textarea>
+
+            </div>
+
+
+            <!-- SUGGESTION -->
+
+            <div class="form-group">
+
+                <label>
+                    <span class="number">07</span>
+                    हम अपने App में क्या सुधार करें?
+                </label>
+
+                <textarea
+                    id="suggestion"
+                    placeholder="Write your valuable suggestions..."
+                    maxlength="1000"
+                ></textarea>
+
+            </div>
+
+
+            <!-- RECOMMEND -->
+
+            <div class="form-group">
+
+                <label>
+                    <span class="number">08</span>
+                    क्या आप अपने दोस्तों को Learnify Classes App इस्तेमाल करने की सलाह देंगे?
+                </label>
+
+                <select id="recommend" required>
+
+                    <option value="">Select your answer</option>
+                    <option>Yes</option>
+                    <option>Maybe</option>
+                    <option>No</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="divider"></div>
+
+
+            <!-- STAR RATING -->
+
+            <div class="rating-card">
+
+                <div class="rating-title">
+                    Rate Your Experience
+                </div>
+
+                <p class="rating-sub">
+                    How would you rate Learnify Classes App?
+                </p>
+
+                <div class="stars" id="stars">
+
+                    <button type="button" data-value="1"
+                    aria-label="1 star">★</button>
+
+                    <button type="button" data-value="2"
+                    aria-label="2 stars">★</button>
+
+                    <button type="button" data-value="3"
+                    aria-label="3 stars">★</button>
+
+                    <button type="button" data-value="4"
+                    aria-label="4 stars">★</button>
+
+                    <button type="button" data-value="5"
+                    aria-label="5 stars">★</button>
+
+                </div>
+
+                <div class="rating-label" id="ratingText">
+                    Select your rating
+                </div>
+
+            </div>
+
+
+            <!-- SUBMIT -->
+
+            <button type="submit" class="submit-btn">
+                SUBMIT FEEDBACK →
+            </button>
+
+            <div class="success" id="success" role="status">
+
+                <strong>Thank You!</strong><br>
+
+                Your feedback has been received in this demo.
+
+            </div>
+
+        </form>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <strong>LEARNIFY CLASSES</strong>
+
+        <p>
+            Thank you for being a part of our learning community.
+        </p>
+
+        <p>Learn • Grow • Succeed</p>
+
+    </footer>
+
+</div>
+
+</div>
+
+
+<script>
+
+// STAR RATING
+
+let selectedRating = 0;
+
+const stars = document.querySelectorAll("#stars button");
+
+const ratingText = document.getElementById("ratingText");
+
+const ratingMessages = {
+    1: "Poor Experience",
+    2: "Fair Experience",
+    3: "Good Experience",
+    4: "Very Good Experience",
+    5: "Excellent Experience"
+};
+
+stars.forEach(star => {
+
+    star.addEventListener("click", function() {
+
+        selectedRating = Number(this.dataset.value);
+
+        stars.forEach(item => {
+
+            item.classList.toggle(
+                "active",
+                Number(item.dataset.value) <= selectedRating
+            );
+
+        });
+
+        ratingText.textContent =
+            ratingMessages[selectedRating];
+
+    });
+
+});
+
+
+// FORM SUBMISSION
+
+document.getElementById("feedbackForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    if(selectedRating === 0) {
+
+        alert("Please select your star rating.");
+        return;
+
+    }
+
+    const feedback = {
+
+        name: document.getElementById("name").value.trim(),
+
+        college: document.getElementById("college").value,
+
+        course: document.getElementById("course").value,
+
+        semester: document.getElementById("semester").value,
+
+        benefit: document.getElementById("benefit").value,
+
+        experience: document.getElementById("experience").value.trim(),
+
+        suggestion: document.getElementById("suggestion").value.trim(),
+
+        recommend: document.getElementById("recommend").value,
+
+        rating: selectedRating,
+
+        submittedAt: new Date().toISOString()
+
+    };
+
+    // Demo response: browser console only
+    console.log("Learnify Classes Feedback:", feedback);
+
+    document.getElementById("success").style.display = "block";
+
+    this.reset();
+
+    selectedRating = 0;
+
+    stars.forEach(star => {
+        star.classList.remove("active");
+    });
+
+    ratingText.textContent = "Select your rating";
+
+    document.getElementById("success")
+    .scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+});
+
+</script>
+
+</body>
+</html>
