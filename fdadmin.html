@@ -164,6 +164,8 @@ onValue(feedbacksRef, (snapshot) => {
         ? Object.entries(val).map(([id, item]) => ({ id, ...item })).reverse()
         : [];
     render();
+}, (err) => {
+    tableBody.innerHTML = `<tr><td colspan="7" class="empty">Failed to load: ${escapeHtml(err.message)}</td></tr>`;
 });
 
 function getFiltered() {
