@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feedback Admin | Learnify Classes</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', sans-serif; background: #f4f4f5; color: #171717; padding: 24px 16px; }
+.wrap { max-width: 1180px; margin: auto; }
+.topbar {
+    background: #111111; color: #fff; padding: 22px 26px; border-radius: 16px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    margin-bottom: 20px;
+}
+.topbar h1 { font-family: 'Poppins', sans-serif; font-size: 20px; }
+.topbar p { font-size: 12px; color: #a1a1aa; margin-top: 3px; }
+.btn {
+    background: #fff; color: #111; border: none; padding: 10px 16px; border-radius: 9px;
+    font-weight: 600; font-size: 13px; cursor: pointer;
+}
+.btn:hover { background: #e4e4e7; }
+.stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px;
+}
+.stat-card {
+    background: #fff; border: 1px solid #e4e4e7; border-radius: 14px; padding: 18px 20px;
+}
+.stat-label { font-size: 12px; color: #71717a; font-weight: 600; }
+.stat-value { font-family: 'Poppins', sans-serif; font-size: 28px; font-weight: 700; margin-top: 6px; }
+.filters {
+    background: #fff; border: 1px solid #e4e4e7; border-radius: 14px; padding: 16px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 20px;
+}
+.filters input, .filters select {
+    padding: 10px 12px; border: 1px solid #d4d4d8; border-radius: 8px; font-size: 13px; background: #fafafa;
+}
+.table-box {
+    background: #fff; border: 1px solid #e4e4e7; border-radius: 14px; overflow-x: auto;
+}
+table { width: 100%; border-collapse: collapse; min-width: 820px; }
+th, td { padding: 13px 14px; text-align: left; border-bottom: 1px solid #f0f0f0; font-size: 13px; }
+th { background: #fafafa; font-weight: 700; color: #52525b; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
+.badge {
+    display: inline-block; padding: 4px 9px; border-radius: 99px; font-size: 11px; font-weight: 600;
+    background: #f4f4f5; color: #18181b;
+}
+.badge.yes { background: #dcfce7; color: #166534; }
+.badge.maybe { background: #fef9c3; color: #854d0e; }
+.badge.no { background: #fee2e2; color: #991b1b; }
+.stars { color: #f5ad24; font-weight: 700; }
+.del-btn {
+    background: #fee2e2; color: #b91c1c; border: none; padding: 6px 10px; border-radius: 6px;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.empty { padding: 40px; text-align: center; color: #71717a; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="topbar">
+        <div>
+            <h1>Learnify Classes — Feedback Admin</h1>
+            <p>Live submissions from Firebase Realtime Database</p>
+        </div>
+        <button class="btn" id="exportCsv">Export CSV</button>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <div class="stat-label">Total Feedbacks</div>
+            <div class="stat-value" id="totalCount">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Average Rating</div>
+            <div class="stat-value" id="avgRating">0.0 ★</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Will Recommend (Yes)</div>
+            <div class="stat-value" id="recommendPct">0%</div>
+        </div>
+    </div>
+
+    <div class="filters">
+        <input type="text" id="searchInput" placeholder="Search by student name...">
+        <select id="collegeFilter">
+            <option value="">All Colleges</option>
+            <option>Main Campus</option><option>CMP</option><option>ADC</option>
+            <option>ISDC</option><option>AKDC</option><option>HGDC</option>
+            <option>SSKDC</option><option>SPM</option><option>Other</option>
+        </select>
+        <select id="courseFilter">
+            <option value="">All Courses</option>
+            <option>BA</option><option>BSc</option><option>BCom</option>
+        </select>
+        <select id="ratingFilter">
+            <option value="">All Ratings</option>
+            <option value="5">5 Stars</option><option value="4">4 Stars</option>
+            <option value="3">3 Stars</option><option value="2">2 Stars</option>
+            <option value="1">1 Star</option>
+        </select>
+    </div>
+
+    <div class="table-box">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Name</th>
+                    <th>College</th>
+                    <th>Course / Sem</th>
+                    <th>Benefit</th>
+                    <th>Recommend</th>
+                    <th>Rating</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <tr><td colspan="8" class="empty">Loading feedbacks...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getDatabase, ref, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD837pmW5N21lMgeVlpgWPx0FaMisSnxwU",
+  authDomain: "theuniversitypage-cc4a7.firebaseapp.com",
+  databaseURL: "https://theuniversitypage-cc4a7-default-rtdb.firebaseio.com",
+  projectId: "theuniversitypage-cc4a7",
+  storageBucket: "theuniversitypage-cc4a7.firebasestorage.app",
+  messagingSenderId: "31910615607",
+  appId: "1:31910615607:web:bee5bd81c8118a16d1bdb2",
+  measurementId: "G-6E55FCSXDP"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+const feedbacksRef = ref(db, "learnify_feedbacks");
+
+let allData = [];
+
+const searchInput = document.getElementById("searchInput");
+const collegeFilter = document.getElementById("collegeFilter");
+const courseFilter = document.getElementById("courseFilter");
+const ratingFilter = document.getElementById("ratingFilter");
+const tableBody = document.getElementById("tableBody");
+
+onValue(feedbacksRef, (snapshot) => {
+    const val = snapshot.val();
+    allData = val
+        ? Object.entries(val).map(([id, item]) => ({ id, ...item })).reverse()
+        : [];
+    render();
+});
+
+function getFiltered() {
+    const q = searchInput.value.toLowerCase().trim();
+    const col = collegeFilter.value;
+    const crs = courseFilter.value;
+    const rat = ratingFilter.value;
+    return allData.filter(item => {
+        if (q && !(item.name || "").toLowerCase().includes(q)) return false;
+        if (col && item.college !== col) return false;
+        if (crs && item.course !== crs) return false;
+        if (rat && String(item.rating) !== rat) return false;
+        return true;
+    });
+}
+
+function render() {
+    const rows = getFiltered();
+    document.getElementById("totalCount").textContent = rows.length;
+
+    const avg = rows.length
+        ? (rows.reduce((s, r) => s + Number(r.rating || 0), 0) / rows.length).toFixed(1)
+        : "0.0";
+    document.getElementById("avgRating").textContent = avg + " ★";
+
+    const yesCount = rows.filter(r => r.recommend === "Yes").length;
+    const pct = rows.length ? Math.round((yesCount / rows.length) * 100) : 0;
+    document.getElementById("recommendPct").textContent = pct + "%";
+
+    if (!rows.length) {
+        tableBody.innerHTML = '<tr><td colspan="8" class="empty">No feedbacks found.</td></tr>';
+        return;
+    }
+
+    tableBody.innerHTML = rows.map(item => {
+        const dt = item.submittedAt
+            ? new Date(item.submittedAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })
+            : "-";
+        const recClass = (item.recommend || "").toLowerCase();
+        return `
+            <tr>
+                <td>${dt}</td>
+                <td><strong>${escapeHtml(item.name)}</strong></td>
+                <td>${escapeHtml(item.college)}</td>
+                <td>${escapeHtml(item.course)} • ${escapeHtml(item.semester)}</td>
+                <td>${escapeHtml(item.benefit)}</td>
+                <td><span class="badge ${recClass}">${escapeHtml(item.recommend)}</span></td>
+                <td class="stars">${"★".repeat(item.rating || 0)} (${item.rating || 0})</td>
+                <td><button class="del-btn" data-id="${item.id}">Delete</button></td>
+            </tr>
+        `;
+    }).join("");
+
+    document.querySelectorAll(".del-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+            if (confirm("Delete this feedback?")) {
+                await remove(ref(db, "learnify_feedbacks/" + btn.dataset.id));
+            }
+        });
+    });
+}
+
+function escapeHtml(str) {
+    return String(str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
+}
+
+[searchInput, collegeFilter, courseFilter, ratingFilter].forEach(el => {
+    el.addEventListener("input", render);
+    el.addEventListener("change", render);
+});
+
+document.getElementById("exportCsv").addEventListener("click", () => {
+    const rows = getFiltered();
+    if (!rows.length) return alert("No data to export.");
+    const headers = ["Date", "Name", "College", "Course", "Semester", "Benefit", "Recommend", "Rating"];
+    const csv = [
+        headers.join(","),
+        ...rows.map(r => [
+            r.submittedAt, r.name, r.college, r.course, r.semester, r.benefit, r.recommend, r.rating
+        ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","))
+    ].join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "learnify-feedbacks.csv";
+    a.click();
+});
+</script>
+</body>
+</html>
