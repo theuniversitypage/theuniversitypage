@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#111111">
-
 <title>Student Feedback | Learnify Classes</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,25 +39,25 @@ body {
     min-height: 100vh;
     padding: 45px 16px;
     background:
-    radial-gradient(circle at 10% 10%, #eeeeee 0, transparent 30%),
-    radial-gradient(circle at 90% 90%, #e9e9e9 0, transparent 30%),
-    #f7f7f7;
+        radial-gradient(circle at 10% 10%, #eeeeee 0, transparent 30%),
+        radial-gradient(circle at 90% 90%, #e9e9e9 0, transparent 30%),
+        #f7f7f7;
 }
 
 .container {
     max-width: 680px;
     margin: auto;
-    background: white;
+    background: var(--white);
     border-radius: 22px;
     overflow: hidden;
-    box-shadow: 0 20px 65px rgba(0,0,0,.08);
+    box-shadow: 0 20px 65px rgba(0, 0, 0, .08);
     border: 1px solid #eeeeee;
 }
 
 .header {
     background: linear-gradient(130deg, #080808, #202020 65%, #303030);
     padding: 38px 35px 35px;
-    color: white;
+    color: var(--white);
     position: relative;
     overflow: hidden;
 }
@@ -68,7 +67,7 @@ body {
     position: absolute;
     width: 240px;
     height: 240px;
-    border: 1px solid rgba(255,255,255,.12);
+    border: 1px solid rgba(255, 255, 255, .12);
     border-radius: 50%;
     right: -90px;
     top: -120px;
@@ -79,7 +78,7 @@ body {
     position: absolute;
     width: 160px;
     height: 160px;
-    border: 1px solid rgba(255,255,255,.12);
+    border: 1px solid rgba(255, 255, 255, .12);
     border-radius: 50%;
     right: -45px;
     bottom: -100px;
@@ -97,8 +96,8 @@ body {
     height: 48px;
     width: 48px;
     border-radius: 13px;
-    background: rgba(255,255,255,.12);
-    border: 1px solid rgba(255,255,255,.25);
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .25);
     display: grid;
     place-items: center;
     font-size: 25px;
@@ -129,8 +128,8 @@ body {
 .tag {
     display: inline-block;
     padding: 7px 12px;
-    background: rgba(255,255,255,.10);
-    border: 1px solid rgba(255,255,255,.20);
+    background: rgba(255, 255, 255, .10);
+    border: 1px solid rgba(255, 255, 255, .20);
     border-radius: 30px;
     font-size: 10px;
     letter-spacing: 1.4px;
@@ -212,8 +211,8 @@ input, select {
 
 input:focus, select:focus {
     border-color: #555555;
-    background: white;
-    box-shadow: 0 0 0 4px rgba(0,0,0,.05);
+    background: var(--white);
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, .05);
 }
 
 select {
@@ -266,7 +265,6 @@ select {
     cursor: pointer;
     transition: .2s;
     padding: 0;
-    width: auto;
     line-height: 1;
 }
 
@@ -289,27 +287,26 @@ select {
     border: none;
     padding: 16px;
     border-radius: 10px;
-    color: white;
+    color: var(--white);
     background: linear-gradient(110deg, #080808, #303030);
     font-size: 14px;
     font-weight: 700;
     font-family: 'Inter', sans-serif;
     cursor: pointer;
     margin-top: 25px;
-    box-shadow: 0 8px 20px rgba(0,0,0,.15);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .15);
     transition: .25s;
 }
 
-.submit-btn:hover {
+.submit-btn:hover:not(:disabled) {
     transform: translateY(-2px);
     background: #333333;
-    box-shadow: 0 12px 25px rgba(0,0,0,.20);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, .20);
 }
 
 .submit-btn:disabled {
     opacity: 0.65;
     cursor: not-allowed;
-    transform: none;
 }
 
 .success, .error-box {
@@ -353,7 +350,7 @@ select {
     margin-top: 7px;
 }
 
-@media(max-width:600px) {
+@media (max-width: 600px) {
     .page { padding: 12px 8px; }
     .container { border-radius: 16px; }
     .header { padding: 28px 23px; }
@@ -394,12 +391,12 @@ select {
 
         <form id="feedbackForm">
             <div class="form-group">
-                <label><span class="number">01</span>Your Name</label>
+                <label for="name"><span class="number">01</span>Your Name</label>
                 <input type="text" id="name" placeholder="Enter your full name" maxlength="100" required>
             </div>
 
             <div class="form-group">
-                <label><span class="number">02</span>College / Campus</label>
+                <label for="college"><span class="number">02</span>College / Campus</label>
                 <select id="college" required>
                     <option value="">Select your college</option>
                     <option>Main Campus</option>
@@ -415,7 +412,7 @@ select {
             </div>
 
             <div class="form-group">
-                <label><span class="number">03</span>Course</label>
+                <label for="course"><span class="number">03</span>Course</label>
                 <select id="course" required>
                     <option value="">Select your course</option>
                     <option>BA</option>
@@ -425,7 +422,7 @@ select {
             </div>
 
             <div class="form-group">
-                <label><span class="number">04</span>Semester</label>
+                <label for="semester"><span class="number">04</span>Semester</label>
                 <select id="semester" required>
                     <option value="">Select semester</option>
                     <option>1st Semester</option>
@@ -443,7 +440,7 @@ select {
             <p class="section-description">Tell us how Learnify Classes has supported your learning journey.</p>
 
             <div class="form-group">
-                <label><span class="number">05</span>आपको Learnify Classes App से कितना फायदा मिला?</label>
+                <label for="benefit"><span class="number">05</span>आपको Learnify Classes App से कितना फायदा मिला?</label>
                 <select id="benefit" required>
                     <option value="">Select your answer</option>
                     <option>बहुत ज्यादा</option>
@@ -454,7 +451,7 @@ select {
             </div>
 
             <div class="form-group">
-                <label><span class="number">06</span>क्या आप अपने दोस्तों को Learnify Classes App इस्तेमाल करने की सलाह देंगे?</label>
+                <label for="recommend"><span class="number">06</span>क्या आप अपने दोस्तों को Learnify Classes App इस्तेमाल करने की सलाह देंगे?</label>
                 <select id="recommend" required>
                     <option value="">Select your answer</option>
                     <option>Yes</option>
@@ -478,15 +475,12 @@ select {
                 <div class="rating-label" id="ratingText">Select your rating</div>
             </div>
 
-            <button type="submit" class="submit-btn" id="submitBtn">
-                SUBMIT FEEDBACK →
-            </button>
+            <button type="submit" class="submit-btn" id="submitBtn">SUBMIT FEEDBACK →</button>
 
             <div class="success" id="success" role="status">
                 <strong>Thank You!</strong><br>
-                Your feedback has been submitted successfully.
+                Your feedback has been submitted to Learnify Classes.
             </div>
-
             <div class="error-box" id="errorBox" role="alert"></div>
         </form>
     </main>
@@ -500,7 +494,6 @@ select {
 </div>
 </div>
 
-<!-- Firebase Modular SDK (v10) -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, ref, push, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
@@ -520,7 +513,6 @@ const app = initializeApp(firebaseConfig);
 const db = getDatabase(app);
 const feedbacksRef = ref(db, "learnify_feedbacks");
 
-// Star rating
 let selectedRating = 0;
 const stars = document.querySelectorAll("#stars button");
 const ratingText = document.getElementById("ratingText");
@@ -533,8 +525,8 @@ const ratingMessages = {
 };
 
 stars.forEach(star => {
-    star.addEventListener("click", function() {
-        selectedRating = Number(this.dataset.value);
+    star.addEventListener("click", () => {
+        selectedRating = Number(star.dataset.value);
         stars.forEach(item => {
             item.classList.toggle("active", Number(item.dataset.value) <= selectedRating);
         });
@@ -542,19 +534,19 @@ stars.forEach(star => {
     });
 });
 
-// Submit to Firebase Realtime Database
 const form = document.getElementById("feedbackForm");
 const submitBtn = document.getElementById("submitBtn");
 const successBox = document.getElementById("success");
 const errorBox = document.getElementById("errorBox");
 
-form.addEventListener("submit", async function(e) {
+form.addEventListener("submit", async (e) => {
     e.preventDefault();
     successBox.style.display = "none";
     errorBox.style.display = "none";
 
     if (selectedRating === 0) {
-        alert("Please select your star rating.");
+        errorBox.textContent = "Please select your star rating before submitting.";
+        errorBox.style.display = "block";
         return;
     }
 
@@ -582,8 +574,7 @@ form.addEventListener("submit", async function(e) {
         ratingText.textContent = "Select your rating";
         successBox.scrollIntoView({ behavior: "smooth", block: "center" });
     } catch (err) {
-        console.error("Firebase Error:", err);
-        errorBox.textContent = "Submission failed: " + err.message + " (Firebase Realtime Database rules check karo)";
+        errorBox.textContent = "Submission failed: " + err.message;
         errorBox.style.display = "block";
     } finally {
         submitBtn.disabled = false;
