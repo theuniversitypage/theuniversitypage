@@ -202,7 +202,7 @@ body {
     margin-right: 7px;
 }
 
-input, select, textarea {
+input, select {
     width: 100%;
     border: 1px solid #e5e5e5;
     border-radius: 10px;
@@ -215,11 +215,7 @@ input, select, textarea {
     transition: .25s;
 }
 
-input::placeholder, textarea::placeholder {
-    color: #a2a2a2;
-}
-
-input:focus, select:focus, textarea:focus {
+input:focus, select:focus {
     border-color: #555555;
     background: white;
     box-shadow: 0 0 0 4px rgba(0,0,0,.05);
@@ -232,12 +228,6 @@ select {
     background-repeat: no-repeat;
     background-position: right 15px center;
     padding-right: 40px;
-}
-
-textarea {
-    min-height: 100px;
-    resize: vertical;
-    line-height: 1.6;
 }
 
 .divider {
@@ -325,11 +315,6 @@ textarea {
     box-shadow: 0 12px 25px rgba(0,0,0,.20);
 }
 
-.submit-btn:disabled {
-    opacity: .65;
-    cursor: not-allowed;
-}
-
 /* SUCCESS */
 
 .success {
@@ -407,8 +392,6 @@ textarea {
 
 <div class="container">
 
-    <!-- HEADER -->
-
     <header class="header">
 
         <div class="brand">
@@ -439,8 +422,6 @@ textarea {
     </header>
 
 
-    <!-- FORM -->
-
     <main class="form-content">
 
         <div class="section-heading">
@@ -453,7 +434,7 @@ textarea {
 
         <form id="feedbackForm">
 
-            <!-- NAME -->
+            <!-- 01 NAME -->
 
             <div class="form-group">
 
@@ -473,7 +454,7 @@ textarea {
             </div>
 
 
-            <!-- COLLEGE -->
+            <!-- 02 COLLEGE -->
 
             <div class="form-group">
 
@@ -500,7 +481,7 @@ textarea {
             </div>
 
 
-            <!-- COURSE -->
+            <!-- 03 COURSE -->
 
             <div class="form-group">
 
@@ -521,7 +502,7 @@ textarea {
             </div>
 
 
-            <!-- SEMESTER -->
+            <!-- 04 SEMESTER -->
 
             <div class="form-group">
 
@@ -558,7 +539,7 @@ textarea {
             </p>
 
 
-            <!-- BENEFIT -->
+            <!-- 05 BENEFIT -->
 
             <div class="form-group">
 
@@ -580,48 +561,12 @@ textarea {
             </div>
 
 
-            <!-- EXPERIENCE -->
+            <!-- 06 RECOMMEND -->
 
             <div class="form-group">
 
                 <label>
                     <span class="number">06</span>
-                    आपका Learnify Classes App का अनुभव कैसा रहा?
-                </label>
-
-                <textarea
-                    id="experience"
-                    placeholder="Share your experience with us..."
-                    maxlength="1000"
-                ></textarea>
-
-            </div>
-
-
-            <!-- SUGGESTION -->
-
-            <div class="form-group">
-
-                <label>
-                    <span class="number">07</span>
-                    हम अपने App में क्या सुधार करें?
-                </label>
-
-                <textarea
-                    id="suggestion"
-                    placeholder="Write your valuable suggestions..."
-                    maxlength="1000"
-                ></textarea>
-
-            </div>
-
-
-            <!-- RECOMMEND -->
-
-            <div class="form-group">
-
-                <label>
-                    <span class="number">08</span>
                     क्या आप अपने दोस्तों को Learnify Classes App इस्तेमाल करने की सलाह देंगे?
                 </label>
 
@@ -696,8 +641,6 @@ textarea {
 
     </main>
 
-
-    <!-- FOOTER -->
 
     <footer class="footer">
 
@@ -783,10 +726,6 @@ document.getElementById("feedbackForm")
 
         benefit: document.getElementById("benefit").value,
 
-        experience: document.getElementById("experience").value.trim(),
-
-        suggestion: document.getElementById("suggestion").value.trim(),
-
         recommend: document.getElementById("recommend").value,
 
         rating: selectedRating,
@@ -795,7 +734,7 @@ document.getElementById("feedbackForm")
 
     };
 
-    // Demo response: browser console only
+    // Demo: response is visible in browser console only
     console.log("Learnify Classes Feedback:", feedback);
 
     document.getElementById("success").style.display = "block";
